@@ -110,6 +110,7 @@ dependencies {
     api(Deps.CoilTransformations.transformationsFaceDetection)
     // 数据存储
     api(Deps.mmkv)
+    api(Deps.AndroidAutoSize)
     api(files("libs/ble_release.aar"))
 }
 

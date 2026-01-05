@@ -7,6 +7,9 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.multidex.MultiDex
+import me.jessyan.autosize.AutoSize
+import me.jessyan.autosize.AutoSizeConfig
+import me.jessyan.autosize.unit.Subunits
 
 /**
  * @desc：BaseApplication
@@ -24,6 +27,8 @@ open class BaseApplication : Application(), ViewModelStoreOwner {
     override fun onCreate() {
         super.onCreate()
         sInstance = this
+
+        initAutoSize()
     }
 
     /**
@@ -46,5 +51,18 @@ open class BaseApplication : Application(), ViewModelStoreOwner {
 
         @Synchronized
         fun getInstance(): BaseApplication = sInstance!!
+    }
+
+    private fun initAutoSize() {
+        // 初始化AutoSize（默认已自动初始化，自定义配置时需调用）
+        AutoSize.initCompatMultiProcess(this)
+        // 进阶配置（可选）
+        AutoSizeConfig.getInstance()
+            // 是否跟随系统字体大小变化（默认true，建议保持）
+            .setExcludeFontScale(true)
+            // 设置适配方向：只按宽度适配（推荐）
+            .setBaseOnWidth(true)
+            // 忽略某些不希望适配的页面（比如WebView页面）
+//          .addIgnoreActivity(MainActivity::class.java)
     }
 }

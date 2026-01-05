@@ -124,6 +124,8 @@ object Deps {
 
     /** https://github.com/square/leakcanary */
     const val leakcanary = "com.squareup.leakcanary:leakcanary-android:2.9.1"
+    /** 网易屏幕适配方案 https://github.com/JessYanCoding/AndroidAutoSize?tab=readme-ov-file */
+    const val AndroidAutoSize = "com.github.JessYanCoding:AndroidAutoSize:v1.2.1"
 
     /**
      * 当前时间
