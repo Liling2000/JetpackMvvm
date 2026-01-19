@@ -9,21 +9,38 @@
         android:id="@+id/rootView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        tools:context=".TestFirstFragment">
+        tools:context="com.yj.power.TestFirstFragment">
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:id="@+id/tv_connect"
+            android:layout_width="80dp"
+            android:layout_height="45dp"
             android:layout_gravity="center_horizontal"
-            android:text="Toolbar Content Overlay"
+            android:layout_marginTop="100dp"
+            android:gravity="center"
+            android:text="连接"
             android:textColor="@android:color/black"
             android:textSize="20sp" />
 
         <TextView
-            android:id="@+id/tvText"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:id="@+id/tv_send"
+            android:layout_width="80dp"
+            android:layout_height="45dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="200dp"
             android:gravity="center"
+            android:text="测试"
+            android:textColor="@android:color/black"
+            android:textSize="20sp" />
+
+        <TextView
+            android:id="@+id/tv_test"
+            android:layout_width="80dp"
+            android:layout_height="45dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="300dp"
+            android:gravity="center"
+            android:text="test"
             android:textColor="@android:color/black"
             android:textSize="20sp" />
 

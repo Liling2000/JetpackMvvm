@@ -18,7 +18,6 @@ object Deps {
         const val coRetrofit = "com.github.FPhoenixCorneaE:CoRetrofit:1.0.5"
         const val commonToolbar = "com.github.FPhoenixCorneaE:CommonToolbar:3.0.2"
         const val loadSir = "com.github.FPhoenixCorneaE:LoadSir:1.3.8"
-        const val jetpackMvvm = "com.github.FPhoenixCorneaE:JetpackMvvm:${DefaultConfig.versionName}"
     }
 
     object PluginId {
@@ -29,7 +28,7 @@ object Deps {
     }
 
     object DefaultConfig {
-        const val applicationId = "com.fphoenixcorneae.jetpackmvvm.demo"
+        const val applicationId = "com.yj.power"
         const val compileSdk = 35
         const val buildToolsVersion = "35.0.0"
         const val minSdk = 26
@@ -126,6 +125,21 @@ object Deps {
     const val leakcanary = "com.squareup.leakcanary:leakcanary-android:2.9.1"
     /** 网易屏幕适配方案 https://github.com/JessYanCoding/AndroidAutoSize?tab=readme-ov-file */
     const val AndroidAutoSize = "com.github.JessYanCoding:AndroidAutoSize:v1.2.1"
+    /** https://github.com/junixapp/XPopup */
+    const val XPopup = "com.github.li-xiaojun:XPopup:2.10.0"
+    /** https://github.com/gyf-dev/ImmersionBar*/
+    const val immersionbar = "com.geyifeng.immersionbar:immersionbar:3.2.2"
+
+    /**https://github.com/alibaba/ARouter/releases**/
+    const val arouterapi = "com.alibaba:arouter-api:1.5.2"
+    const val aroutercompiler = "com.alibaba:arouter-compiler:1.5.2"
+
+    /**https://github.com/getActivity/XXPermissions**/
+    const val DeviceCompat = "com.github.getActivity:DeviceCompat:2.3"
+    const val XXPermissions = "com.github.getActivity:XXPermissions:28.0"
+    const val rxandroid = "io.reactivex.rxjava3:rxandroid:3.0.0"
+    const val rxjava3 = "io.reactivex.rxjava3:rxjava:3.0.10"
+
 
     /**
      * 当前时间

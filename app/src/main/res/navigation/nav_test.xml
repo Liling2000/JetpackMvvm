@@ -6,14 +6,14 @@
 
     <fragment
         android:id="@+id/fragmentTestFirst"
-        android:name="com.fphoenixcorneae.jetpackmvvm.demo.TestFirstFragment" />
+        android:name="com.yj.power.TestFirstFragment" />
     <fragment
         android:id="@+id/fragmentTestSecond"
-        android:name="com.fphoenixcorneae.jetpackmvvm.demo.TestSecondFragment" />
+        android:name="com.yj.power.TestSecondFragment" />
     <fragment
         android:id="@+id/fragmentTestThird"
-        android:name="com.fphoenixcorneae.jetpackmvvm.demo.TestThirdFragment" />
+        android:name="com.yj.power.TestThirdFragment" />
     <fragment
         android:id="@+id/fragmentTestFour"
-        android:name="com.fphoenixcorneae.jetpackmvvm.demo.TestFourFragment" />
+        android:name="com.yj.power.TestFourFragment" />
 </navigation>

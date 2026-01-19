@@ -1,6 +1,7 @@
 plugins {
     id(Deps.PluginId.application)
     id(Deps.PluginId.kotlin)
+    kotlin(Deps.PluginId.kotlinKapt)
 }
 
 android {
@@ -60,7 +61,14 @@ android {
         resolutionStrategy {
         }
     }
-    namespace = "com.fphoenixcorneae.jetpackmvvm.demo"
+    namespace = "com.yj.power"
+
+    kapt {
+        arguments {
+            arg("AROUTER_MODULE_NAME", project.name)
+        }
+    }
+
 }
 
 // 输出文件

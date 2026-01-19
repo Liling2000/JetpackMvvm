@@ -24,4 +24,23 @@
         <item name="android:windowEnterAnimation">@anim/jm_dialog_enter</item>
         <item name="android:windowExitAnimation">@anim/jm_dialog_exit</item>
     </style>
+
+    <!--NavigateTabBar-->
+    <declare-styleable name="NavigateTabBar">
+        <attr name="navigateTabTextColor" format="color|reference"/>
+        <attr name="navigateTabSelectedTextColor" format="color|reference"/>
+        <attr name="containerId" format="integer|reference"/>
+        <attr name="navigateTabTextSize" format="dimension|reference"/>
+    </declare-styleable>
+
+    <declare-styleable name="ComToolBar">
+        <attr name="tit_text" format="string"/>
+        <attr name="tit_size" format="integer"/>
+        <attr name="tit_left_text" format="string"/>
+        <attr name="tit_right_text" format="string"/>
+        <attr name="left_icon" format="reference"/>
+        <attr name="right_icon" format="reference"/>
+        <attr name="second_right_icon" format="reference" />
+        <attr name="show_line" format="boolean"/>
+    </declare-styleable>
 </resources>

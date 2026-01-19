@@ -6,10 +6,13 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
+import androidx.multidex.BuildConfig
 import androidx.multidex.MultiDex
+import com.alibaba.android.arouter.launcher.ARouter
+import com.liling.ble.manager.Ble
+import com.module.jetpackmvvm.util.MMKVUtils
 import me.jessyan.autosize.AutoSize
 import me.jessyan.autosize.AutoSizeConfig
-import me.jessyan.autosize.unit.Subunits
 
 /**
  * @desc：BaseApplication
@@ -29,6 +32,9 @@ open class BaseApplication : Application(), ViewModelStoreOwner {
         sInstance = this
 
         initAutoSize()
+        initARouter()
+        Ble.getBleApi().init(this)
+        MMKVUtils.init(this)
     }
 
     /**
@@ -64,5 +70,13 @@ open class BaseApplication : Application(), ViewModelStoreOwner {
             .setBaseOnWidth(true)
             // 忽略某些不希望适配的页面（比如WebView页面）
 //          .addIgnoreActivity(MainActivity::class.java)
+    }
+
+    private fun initARouter(){
+        if (BuildConfig.DEBUG) {
+            ARouter.openLog()
+            ARouter.openDebug()
+        }
+        ARouter.init(this)
     }
 }

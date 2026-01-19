@@ -64,6 +64,12 @@ android {
             force(Deps.AndroidX.coreKtx)
         }
     }
+
+    kapt {
+        arguments {
+            arg("AROUTER_MODULE_NAME", project.name)
+        }
+    }
     namespace = "com.module.jetpackmvvm"
 }
 
@@ -111,6 +117,15 @@ dependencies {
     // 数据存储
     api(Deps.mmkv)
     api(Deps.AndroidAutoSize)
+    api(Deps.XPopup)
+    api(Deps.immersionbar)
+    api(Deps.arouterapi)
+    kapt(Deps.aroutercompiler)
+    api(Deps.DeviceCompat)
+    api(Deps.XXPermissions)
+    api(Deps.rxandroid)
+    api(Deps.rxjava3)
+
     api(files("libs/ble_release.aar"))
 }
 

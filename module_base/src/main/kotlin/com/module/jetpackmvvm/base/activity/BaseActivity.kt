@@ -13,10 +13,13 @@ import com.fphoenixcorneae.common.ext.loge
 import com.fphoenixcorneae.common.ext.toast
 import com.fphoenixcorneae.common.ext.view.measureHeight
 import com.fphoenixcorneae.toolbar.CommonToolbar
+import com.gyf.immersionbar.ImmersionBar
 import com.kingja.loadsir.callback.Callback
 import com.kingja.loadsir.core.LoadService
 import com.kingja.loadsir.core.LoadSir
+import com.module.jetpackmvvm.R
 import com.module.jetpackmvvm.base.view.BaseView
+import com.module.jetpackmvvm.base.viewmodel.BaseViewModel
 import com.module.jetpackmvvm.constant.JmConstants
 import com.module.jetpackmvvm.ext.getViewBinding
 import com.module.jetpackmvvm.lifecycle.LifecycleHandler
@@ -25,7 +28,6 @@ import com.module.jetpackmvvm.uistate.showEmpty
 import com.module.jetpackmvvm.uistate.showError
 import com.module.jetpackmvvm.uistate.showLoading
 import com.module.jetpackmvvm.uistate.showNoNetwork
-import com.module.jetpackmvvm.base.viewmodel.BaseViewModel
 import kotlin.properties.Delegates
 
 /**
@@ -81,27 +83,26 @@ abstract class BaseActivity<VB : ViewDataBinding> : AppCompatActivity(), BaseVie
     }
 
     override fun setContentView(view: View?) {
-        mToolbar = initToolbar()
         val contentView = FrameLayout {
             layoutParams = android.widget.FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.MATCH_PARENT
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT
             )
             // 添加内容
             addView(
-                view,
-                android.widget.FrameLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.MATCH_PARENT
-                ).apply {
-                    topMargin = contentViewMarginTop()
-                }
+                view, android.widget.FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT
+                )
             )
-            mToolbar?.let { toolbar ->
-                // 添加标题栏
-                addView(toolbar)
-            }
         }
+
+        //导航栏和状态栏的适配
+        if (isDefaultAdjustBar()) {
+            ImmersionBar.with(this).statusBarDarkFont(true).navigationBarColor(R.color.c_ffffff)
+                .init()
+        } else {
+
+        }
+
         super.setContentView(contentView)
     }
 
@@ -110,24 +111,7 @@ abstract class BaseActivity<VB : ViewDataBinding> : AppCompatActivity(), BaseVie
     }
 
     override fun initToolbar(): View? {
-        return CommonToolbar(this).apply {
-            layoutParams = JmConstants.Toolbar.LAYOUT_PARAMS
-            leftType = JmConstants.Toolbar.LEFT_TYPE
-            leftImageTint = JmConstants.Toolbar.LEFT_IMAGE_TINT_COLOR
-            centerType = JmConstants.Toolbar.CENTER_TYPE
-            centerTextColor = JmConstants.Toolbar.CENTER_TEXT_COLOR
-            centerTextSize = JmConstants.Toolbar.CENTER_TEXT_SIZE.dp.toFloat()
-            centerTextBold = JmConstants.Toolbar.CENTER_TEXT_IS_FAKE_BOLD
-            showBottomLine = JmConstants.Toolbar.SHOW_BOTTOM_LINE
-            toolbarHeight = JmConstants.Toolbar.TOOLBAR_HEIGHT
-            toolbarColor = JmConstants.Toolbar.TOOLBAR_COLOR
-            statusBarColor = JmConstants.Toolbar.STATUS_BAR_COLOR
-            onToolbarClickListener = { v: View, action: Int, extra: CharSequence? ->
-                if (action == CommonToolbar.TYPE_LEFT_IMAGE_BUTTON) {
-                    onBackPressed()
-                }
-            }
-        }
+        return null
     }
 
     override fun initUiState() {
@@ -145,6 +129,14 @@ abstract class BaseActivity<VB : ViewDataBinding> : AppCompatActivity(), BaseVie
                 showContent()
             })
         }
+    }
+
+    /**
+     * 是否默认设置沉浸状态栏颜色和导航栏
+     * @return
+     */
+    protected fun isDefaultAdjustBar(): Boolean {
+        return true
     }
 
     override fun onDestroy() {

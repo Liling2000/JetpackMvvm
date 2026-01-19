@@ -6,4 +6,9 @@
     <color name="jm_color_title_0x222222">#222222</color>
     <color name="jm_color_0x333333">#333333</color>
     <color name="jm_color_0x666666">#666666</color>
+    <color name="c_000000">#000000</color>
+    <color name="c_a0a0ab">#a0a0ab</color>
+    <color name="c_181a20">#181a20</color>
+    <color name="c_ebebeb">#EBEBEB</color>
+    <color name="c_ffffff">#ffffff</color>
 </resources>
