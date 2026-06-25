@@ -31,7 +31,9 @@ class MobilePowerMainActivity : BaseActivity<ActivityMobilePowerMainBinding>() {
     }
 
     override fun ActivityMobilePowerMainBinding.initListener() {
-
+        mViewBinding.toolbar.setLeftClickListener {
+            finish()
+        }
     }
 
     @Deprecated("Deprecated in Java")

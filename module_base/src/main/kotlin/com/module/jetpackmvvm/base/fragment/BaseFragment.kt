@@ -136,12 +136,12 @@ abstract class BaseFragment<VB : ViewDataBinding> : Fragment(), BaseView<VB>, Ca
         }
         lazyLoadDataIfPrepared()
         // 添加返回键点击回调
-        requireActivity().onBackPressedDispatcher.addCallback(
-            owner = viewLifecycleOwner,
-            enabled = handleOnBackPressedEnable
-        ) {
-            onBackPressed()
-        }
+//        requireActivity().onBackPressedDispatcher.addCallback(
+//            owner = viewLifecycleOwner,
+//            enabled = handleOnBackPressedEnable
+//        ) {
+//            onBackPressed()
+//        }
     }
 
     override fun initToolbar(): View? {

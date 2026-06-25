@@ -1,7 +1,7 @@
 plugins {
     id(Deps.PluginId.application)
     id(Deps.PluginId.kotlin)
-    kotlin(Deps.PluginId.kotlinKapt)
+    id(Deps.PluginId.kotlinKapt)
 }
 
 android {
@@ -19,6 +19,14 @@ android {
         ndk {
             // 设置支持的SO库架构
             abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a"))  //'armeabi', 'x86', 'armeabi-v7a', 'x86_64', 'arm64-v8a'
+        }
+
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments += mapOf(
+                    "AROUTER_MODULE_NAME" to project.name
+                )
+            }
         }
     }
 
@@ -63,11 +71,11 @@ android {
     }
     namespace = "com.yj.power"
 
-    kapt {
-        arguments {
-            arg("AROUTER_MODULE_NAME", project.name)
-        }
-    }
+//    kapt {
+//        arguments {
+//            arg("AROUTER_MODULE_NAME", project.name)
+//        }
+//    }
 
 }
 
@@ -107,16 +115,19 @@ fun listSubFile(): ArrayList<String> {
 
 dependencies {
     implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
+    implementation(project(mapOf("path" to ":module_base")))
+    implementation(project(mapOf("path" to ":module_resource")))
     implementation(Deps.AndroidX.coreKtx)
     implementation(Deps.AndroidX.appcompat)
     implementation(Deps.AndroidX.constraintLayout)
     implementation(Deps.AndroidX.material)
     implementation(Deps.AndroidX.recyclerView)
     debugImplementation(Deps.leakcanary)
-    implementation(project(mapOf("path" to ":module_base")))
-    //    implementation(Deps.FPhoenixCorneaE.jetpackMvvm)
     testImplementation(Deps.Test.junit)
     androidTestImplementation(Deps.Test.junitExt)
     androidTestImplementation(Deps.Test.junitExtKtx)
     androidTestImplementation(Deps.Test.espresso)
+
+    api(Deps.arouterapi)
+    kapt(Deps.aroutercompiler)
 }

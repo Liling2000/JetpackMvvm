@@ -1,7 +1,7 @@
 plugins {
     id(Deps.PluginId.library)
     id(Deps.PluginId.kotlin)
-    kotlin(Deps.PluginId.kotlinKapt)
+    id(Deps.PluginId.kotlinKapt)
     `maven-publish`
 }
 
@@ -11,6 +11,14 @@ android {
         compileSdk = Deps.DefaultConfig.compileSdk
         minSdk = Deps.DefaultConfig.minSdk
         targetSdk = Deps.DefaultConfig.targetSdk
+
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments += mapOf(
+                    "AROUTER_MODULE_NAME" to project.name
+                )
+            }
+        }
     }
 
     buildTypes {
@@ -65,20 +73,20 @@ android {
         }
     }
 
-    kapt {
-        arguments {
-            arg("AROUTER_MODULE_NAME", project.name)
-        }
-    }
+//    kapt {
+//        arguments {
+//            arg("AROUTER_MODULE_NAME", project.name)
+//        }
+//    }
     namespace = "com.module.jetpackmvvm"
 }
 
 dependencies {
-    compileOnly(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
+    api(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
     // androidX
-    compileOnly(Deps.AndroidX.appcompat)
-    compileOnly(Deps.AndroidX.coreKtx)
-    compileOnly(Deps.AndroidX.viewpager2)
+    api(Deps.AndroidX.appcompat)
+    api(Deps.AndroidX.coreKtx)
+    api(Deps.AndroidX.viewpager2)
     api(Deps.AndroidX.multiDex)
     api(Deps.AndroidX.activityKtx)
     api(Deps.AndroidX.fragmentKtx)

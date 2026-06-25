@@ -73,6 +73,7 @@ abstract class BaseActivity<VB : ViewDataBinding> : AppCompatActivity(), BaseVie
         }
         initParams()
         initUiState()
+        initAdjustBar()
         viewBinding?.apply {
             initViewBinding()
             initView()
@@ -82,19 +83,7 @@ abstract class BaseActivity<VB : ViewDataBinding> : AppCompatActivity(), BaseVie
         initData(intent.extras)
     }
 
-    override fun setContentView(view: View?) {
-        val contentView = FrameLayout {
-            layoutParams = android.widget.FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT
-            )
-            // 添加内容
-            addView(
-                view, android.widget.FrameLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT
-                )
-            )
-        }
-
+    fun initAdjustBar() {
         //导航栏和状态栏的适配
         if (isDefaultAdjustBar()) {
             ImmersionBar.with(this).statusBarDarkFont(true).navigationBarColor(R.color.c_ffffff)
@@ -102,8 +91,6 @@ abstract class BaseActivity<VB : ViewDataBinding> : AppCompatActivity(), BaseVie
         } else {
 
         }
-
-        super.setContentView(contentView)
     }
 
     override fun contentViewMarginTop(): Int {

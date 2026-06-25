@@ -24,7 +24,8 @@ object Deps {
         const val application = "com.android.application"
         const val library = "com.android.library"
         const val kotlin = "org.jetbrains.kotlin.android"
-        const val kotlinKapt = "kapt"
+        const val kotlinKapt = "org.jetbrains.kotlin.kapt"
+//        const val kotlinKapt = "kapt"
     }
 
     object DefaultConfig {
