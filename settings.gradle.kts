@@ -40,3 +40,4 @@ rootProject.name = "JetpackMvvm"
 include(":module_base")
 include(":app")
 include(":module_resource")
+include(":module_ble")
